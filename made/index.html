@@ -149,7 +149,7 @@ footer .how{text-transform:none;letter-spacing:0;font-size:12px;line-height:1.5;
 /* A library row, not a link in prose. One shape repeated: the question, and
    underneath it what the card is made of - so a hundred of these read as one
    list rather than a hundred separate things. */
-.lib{margin:22px 0 0}
+.lib{margin:10px 0 0}
 .lib a{
   display:block;padding:15px 0;
   border-top:1px solid var(--hair);border-bottom:0;
@@ -188,6 +188,94 @@ pre{
   background:transparent;margin:0;padding:0;
   white-space:pre-wrap;word-break:break-word;
 }
+/* a conversation, not a list: what you type sits right, what came back sits
+   left, and the corner each bubble squares off is which side said it */
+.demos{margin:28px 0 0;padding-top:22px;border-top:1px solid var(--hair)}
+.demos + .note{margin-top:22px}
+/* what the set below is for. Without it the first SOMETHING TO POST arrives
+   as a category label for nothing in particular - the two axes the demos
+   actually vary, assistant and shape, are only legible once they are named. */
+.demos .lead{margin:0 0 24px}
+.demo{display:flex;flex-direction:column;gap:10px;margin:0 0 30px}
+/* what shape this one is - the breadth is the point of the set, and nobody
+   opens four cards to find it out */
+.demo .kind{
+  margin:0 0 6px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);
+}
+.demo:last-child{margin-bottom:0}
+.demo .ask{
+  align-self:flex-end;max-width:88%;
+  margin:0;padding:10px 13px;
+  border-radius:15px 15px 5px 15px;
+  background:rgba(247,247,244,.055);
+  font-size:13.5px;line-height:1.5;color:var(--dim);
+}
+/* the same sender label the hero puts above its ask - without it a demo is
+   a quote, and the reply below it is not obviously a different speaker */
+.demo .ask::before{
+  display:block;margin:0 0 5px;text-align:right;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);content:"you";
+}
+.demo .ask .say{display:block;margin-top:8px;color:var(--accent)}
+/* The reply IS the link. On a page that reads as a chat transcript a bubble
+   is something someone said rather than something you press, so the
+   affordance gets its own row and says the word, in the same mono label
+   register the card uses for its own footer. */
+.demo a.reply{
+  align-self:flex-start;max-width:92%;
+  margin:0;
+  padding:10px 13px;
+  border:1px solid rgba(200,255,61,.42);
+  border-radius:15px 15px 15px 5px;
+  border-bottom:1px solid rgba(200,255,61,.42);
+  background:rgba(200,255,61,.075);
+  color:var(--ink);font-size:14.5px;line-height:1.4;letter-spacing:-.01em;
+}
+
+/* which assistant wrote it. The name is the claim - the format is not one
+   model's trick - so it has to be the model that actually wrote THAT card,
+   and the card's own m= says so to anyone who opens it. */
+.demo a.reply .reply-label{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  margin:0 0 5px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);
+}
+/* The affordance gets a fixed corner of its own and says the word, lit the
+   way every other live thing on the page is lit. An arrow glyph riding the
+   end of a wrapped line does not read as one. */
+.demo a.reply .go{color:var(--accent)}
+.demo a.reply:hover .go{color:inherit}
+/* what the assistant actually sends back. Prose in this bubble was the
+   reason nobody knew it was tappable: a sentence is something said, a URL is
+   something you open. Truncated by the CSS rather than by hand, so it cannot
+   drift from the href above it. */
+.demo a.reply .reply-text{
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:var(--mono);font-size:11.5px;line-height:1.4;letter-spacing:0;
+}
+
+.demo a.reply:hover{color:var(--accent);background:rgba(200,255,61,.15);border-color:var(--accent)}
+.demo a.reply:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.demo .back{
+  align-self:flex-start;max-width:92%;
+  margin:0;padding:10px 13px;
+  border:1px solid var(--hair);
+  border-radius:15px 15px 15px 5px;
+  background:rgba(247,247,244,.035);
+  font-size:13px;line-height:1.5;color:var(--dim);
+}
+.demo .back::before{
+  display:block;margin:0 0 5px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);content:attr(data-who);
+}
+
+
 </style>
 </head>
 <body>
@@ -210,6 +298,29 @@ pre{
   <main>
     <h1>Made with upshot</h1>
 
+    <div class="demos">
+    <p class="lead">Any assistant that can read a web page can write you one,
+      and what it writes depends on what you asked for.</p>
+    <div class="demo">
+      <p class="kind">Something to check</p>
+      <p class="ask">planning a big hill walk in the lakes next month with a mate. roughly 22k with about 1200m of ascent, and neither of us are fast walkers. if we set off at 10, is that going to be tight for daylight?</p>
+      <p class="back" data-who="ChatGPT">10am is quite a late start for that walk in the Lakes in October ... I wouldn't plan around civil twilight as usable walking time on high ground.</p>
+      <p class="ask">make that something I can adjust then - sunset shifts so much through the month that I want to try different times, and keep that margin you mentioned rather than finishing bang on sunset.
+        <span class="say">read https://upshot.fyi and export this</span></p>
+      <a class="reply" href="/v2/#a=Planning+a+22km+Lake+District+walk+with+1200m+of+ascent&amp;h=Check+your+daylight+margin&amp;v=Compares+your+estimated+finish+with+sunset+minus+your+safety+margin%2E+All+times+are+decimal+hours%2E&amp;m=GPT-5%2E6+Sol&amp;d=2026-09-20&amp;g=Walk&amp;f=Distance:22+km&amp;f=Ascent:1200+m&amp;i=start:8%2E5:Start+time&amp;i=hours:7:Walking+hours&amp;g=Daylight&amp;i=sunset:18%2E4:Sunset&amp;i=safety:1:Safety+margin&amp;g=Finish&amp;r=finish:start+hours:Estimated+finish&amp;r=target:sunset-safety:Target+finish&amp;r=margin:target-finish:Margin+remaining&amp;t=Verdict:margin%3C0:Too+tight&amp;t=Verdict::Within+safety+margin&amp;u=start:hr&amp;u=hours:hr&amp;u=sunset:hr&amp;u=safety:hr&amp;u=finish:hr&amp;u=target:hr&amp;u=margin:hr"><span class="reply-label">ChatGPT<span class="go">open</span></span><span class="reply-text">upshot.fyi/v2/#a=Planning+a+22km+Lake+District+walk+with+1200m+of+ascent&amp;h=Check+your+daylight+margin&amp;v=Compares+your+estimated+finish+with+sunset+minus+your+safety+margin%2E+All+times+are+decimal+hours%2E&amp;m=GPT-5%2E6+Sol&amp;d=2026-09-20&amp;g=Walk&amp;f=Distance:22+km&amp;f=Ascent:1200+m&amp;i=start:8%2E5:Start+time&amp;i=hours:7:Walking+hours&amp;g=Daylight&amp;i=sunset:18%2E4:Sunset&amp;i=safety:1:Safety+margin&amp;g=Finish&amp;r=finish:start+hours:Estimated+finish&amp;r=target:sunset-safety:Target+finish&amp;r=margin:target-finish:Margin+remaining&amp;t=Verdict:margin%3C0:Too+tight&amp;t=Verdict::Within+safety+margin&amp;u=start:hr&amp;u=hours:hr&amp;u=sunset:hr&amp;u=safety:hr&amp;u=finish:hr&amp;u=target:hr&amp;u=margin:hr</span></a>
+    </div>
+    <div class="demo">
+      <p class="kind">Something to get right</p>
+      <p class="ask">I had a large coffee at 2pm, about 150mg, and I go to bed at 11. how much of it is still in me at bedtime, and is that going to wreck my sleep? let me change the dose and the times.
+        <span class="say">read https://upshot.fyi and export this</span></p>
+      <a class="reply" href="/v2/#a=How+much+caffeine+is+left+by+bedtime&amp;h=Caffeine+left+at+bedtime&amp;v=Assumes+a+five-hour+half-life+and+decays+the+dose+from+your+coffee+time+to+bedtime%2E&amp;m=Claude+Sonnet+5&amp;d=2026-09-20&amp;g=Your+coffee&amp;i=dose:150:Dose+%28mg%29&amp;i=intake:14:Coffee+time+%2824h%29&amp;i=half:5:Half-life+%28hours%29&amp;g=Bedtime&amp;i=bed:23:Bedtime+%2824h%29&amp;i=target:50:Your+comfort+threshold+%28mg%29&amp;g=Result&amp;r=hours:mod%28bed-intake%2C24%29:Hours+before+bed&amp;r=remain:dose%2Apow%280%2E5%2Chours/half%29:Still+in+you+at+bedtime&amp;r=pct:remain/dose%2A100:Percent+remaining&amp;u=dose:mg&amp;u=remain:mg&amp;u=target:mg&amp;u=hours:hr&amp;u=pct:%25&amp;t=Verdict:remain%3Etarget:Likely+to+affect+sleep&amp;t=Verdict:remain==target:Right+at+your+limit&amp;t=Verdict::Should+be+fine"><span class="reply-label">Claude<span class="go">open</span></span><span class="reply-text">upshot.fyi/v2/#a=How+much+caffeine+is+left+by+bedtime&amp;h=Caffeine+left+at+bedtime&amp;v=Assumes+a+five-hour+half-life+and+decays+the+dose+from+your+coffee+time+to+bedtime%2E&amp;m=Claude+Sonnet+5&amp;d=2026-09-20&amp;g=Your+coffee&amp;i=dose:150:Dose+%28mg%29&amp;i=intake:14:Coffee+time+%2824h%29&amp;i=half:5:Half-life+%28hours%29&amp;g=Bedtime&amp;i=bed:23:Bedtime+%2824h%29&amp;i=target:50:Your+comfort+threshold+%28mg%29&amp;g=Result&amp;r=hours:mod%28bed-intake%2C24%29:Hours+before+bed&amp;r=remain:dose%2Apow%280%2E5%2Chours/half%29:Still+in+you+at+bedtime&amp;r=pct:remain/dose%2A100:Percent+remaining&amp;u=dose:mg&amp;u=remain:mg&amp;u=target:mg&amp;u=hours:hr&amp;u=pct:%25&amp;t=Verdict:remain%3Etarget:Likely+to+affect+sleep&amp;t=Verdict:remain==target:Right+at+your+limit&amp;t=Verdict::Should+be+fine</span></a>
+      <p class="ask">the mg labels double up - it's showing "Dose (mg) mg". drop the (mg) from the labels, the unit already prints it.</p>
+      <a class="reply" href="/v2/#a=How+much+caffeine+is+left+by+bedtime&amp;h=Caffeine+left+at+bedtime&amp;v=Assumes+a+five-hour+half-life+and+decays+the+dose+from+your+coffee+time+to+bedtime%2E&amp;m=Claude+Sonnet+5&amp;d=2026-09-20&amp;g=Your+coffee&amp;i=dose:150:Dose&amp;i=intake:14:Coffee+time+%2824h%29&amp;i=half:5:Half-life+%28hours%29&amp;g=Bedtime&amp;i=bed:23:Bedtime+%2824h%29&amp;i=target:50:Your+comfort+threshold&amp;g=Result&amp;r=hours:mod%28bed-intake%2C24%29:Hours+before+bed&amp;r=remain:dose%2Apow%280%2E5%2Chours/half%29:Still+in+you+at+bedtime&amp;r=pct:remain/dose%2A100:Percent+remaining&amp;u=dose:mg&amp;u=remain:mg&amp;u=target:mg&amp;u=hours:hr&amp;u=pct:%25&amp;t=Verdict:remain%3Etarget:Likely+to+affect+sleep&amp;t=Verdict:remain==target:Right+at+your+limit&amp;t=Verdict::Should+be+fine"><span class="reply-label">Claude<span class="go">open</span></span><span class="reply-text">upshot.fyi/v2/#a=How+much+caffeine+is+left+by+bedtime&amp;h=Caffeine+left+at+bedtime&amp;v=Assumes+a+five-hour+half-life+and+decays+the+dose+from+your+coffee+time+to+bedtime%2E&amp;m=Claude+Sonnet+5&amp;d=2026-09-20&amp;g=Your+coffee&amp;i=dose:150:Dose&amp;i=intake:14:Coffee+time+%2824h%29&amp;i=half:5:Half-life+%28hours%29&amp;g=Bedtime&amp;i=bed:23:Bedtime+%2824h%29&amp;i=target:50:Your+comfort+threshold&amp;g=Result&amp;r=hours:mod%28bed-intake%2C24%29:Hours+before+bed&amp;r=remain:dose%2Apow%280%2E5%2Chours/half%29:Still+in+you+at+bedtime&amp;r=pct:remain/dose%2A100:Percent+remaining&amp;u=dose:mg&amp;u=remain:mg&amp;u=target:mg&amp;u=hours:hr&amp;u=pct:%25&amp;t=Verdict:remain%3Etarget:Likely+to+affect+sleep&amp;t=Verdict:remain==target:Right+at+your+limit&amp;t=Verdict::Should+be+fine</span></a>
+    </div>
+    </div>
+
+
+    <h2>More cards</h2>
     <div class="lib">
       <a href="/v2/#a=Whether+I+have+enough+runway+to+quit&amp;h=Nine+months+is+the+number+to+beat&amp;v=Anything+under+that+and+a+slow+job+market+decides+for+you%2E&amp;m=GPT-5&amp;d=2026-09-10&amp;g=Runway&amp;i=cash:18000:Cash+saved&amp;i=burn:2200:Monthly+burn&amp;i=target:9:Months+you+want&amp;r=months:cash/burn:Runway&amp;t=Ready+to+walk:months%3E=target:Go+now&amp;t=Ready+to+walk::Not+yet"><span class="q">Do I have enough runway to quit?</span>
         <span class="d">Change a number and the verdict at the bottom changes its mind.</span>
